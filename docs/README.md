@@ -6,6 +6,7 @@ O WaveCredit é uma aplicação web de apoio à organização financeira e prepa
 
 ## Navegação da documentação
 
+- [Ficha técnica do MVP](./mvp-technical-sheet.md)
 - [Arquitetura técnica](./technical-architecture.md)
 - [Estrutura do projeto](../.github/modernize/rearchitecture/artifacts/project-structure.md)
 - [Stack atual](../.github/modernize/rearchitecture/artifacts/tech-stack.md)
