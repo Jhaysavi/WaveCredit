@@ -1,0 +1,49 @@
+contracts:
+  - name: csv-import
+    unit: sales-expenses
+    type: file
+    stability: must_preserve
+    source_loc: "src/app/vendas-despesas/page.tsx:137"
+    contract:
+      method: "file input change"
+      path: "local file selected by user"
+      request: "CSV file up to 2 MB with date, description and amount columns"
+      response: "reviewable DraftRow[] before persistence"
+      error: "visible validation error; no rows persisted"
+      auth: "browser local user interaction"
+    target_contract:
+      method: "CSV file -> draft rows -> explicit confirmation -> Transaction[]"
+      notes: "Importação deve manter revisão antes da gravação e classificação explícita de origem extracted."
+    semantic_divergence: []
+  - name: csv-export
+    unit: passport
+    type: file
+    stability: must_preserve
+    source_loc: "src/app/passaporte/page.tsx:30"
+    contract:
+      method: "browser download"
+      path: "wavecredit-passaporte-{environment}.csv"
+      request: "visible transactions"
+      response: "CSV with data, descricao, tipo, categoria, valor, escopo, origem"
+      error: "browser download failure is not explicitly surfaced"
+      auth: "browser local user interaction"
+    target_contract:
+      method: "Transaction[] -> UTF-8 CSV download"
+      notes: "Preservar escaping de aspas e separação de escopo/origem."
+    semantic_divergence: []
+  - name: passport-hash
+    unit: passport
+    type: sdk
+    stability: must_preserve
+    source_loc: "src/context/WaveCreditContext.tsx:298"
+    contract:
+      method: "SHA-256 digest"
+      path: "Web Crypto API"
+      request: "canonical JSON payload"
+      response: "lowercase hexadecimal hash with 64 characters"
+      error: "Promise rejection from crypto.subtle is propagated"
+      auth: "none"
+    target_contract:
+      method: "canonical payload -> Promise<string> SHA-256 hex"
+      notes: "O hash comprova correspondência do payload local; não comprova origem bancária."
+    semantic_divergence: []

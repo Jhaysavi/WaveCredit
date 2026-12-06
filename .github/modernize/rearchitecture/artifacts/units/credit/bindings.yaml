@@ -1,0 +1,10 @@
+unit: credit
+bindings:
+  - type: route-declaration
+    name: "GET /credito"
+    source_loc: "src/app/credito/page.tsx:11"
+    target: "default page component"
+    must_appear_in_target: true
+    notes: "Next.js App Router file-system route."
+runtime_config: []
+

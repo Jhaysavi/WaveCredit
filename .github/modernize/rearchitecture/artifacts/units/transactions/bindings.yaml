@@ -1,0 +1,10 @@
+unit: transactions
+bindings:
+  - type: route-declaration
+    name: "GET /movimentacoes"
+    source_loc: "src/app/movimentacoes/page.tsx:10"
+    target: "default page component"
+    must_appear_in_target: true
+    notes: "Next.js App Router file-system route."
+runtime_config: []
+

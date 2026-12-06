@@ -1,0 +1,10 @@
+unit: sales-expenses
+bindings:
+  - type: route-declaration
+    name: "GET /vendas-despesas"
+    source_loc: "src/app/vendas-despesas/page.tsx:28"
+    target: "default page component"
+    must_appear_in_target: true
+    notes: "Next.js App Router file-system route."
+runtime_config: []
+

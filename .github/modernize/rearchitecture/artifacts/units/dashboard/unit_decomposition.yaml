@@ -1,0 +1,8 @@
+unit: dashboard
+commit: false
+candidate_splits:
+  - id: "src/app/page.tsx:20"
+    drivers: [concern_split]
+    rationale: "A future design may separate page composition from business state orchestration while preserving the current route contract."
+    source_slice: {file: "src/app/page.tsx", lines: [20, 20]}
+

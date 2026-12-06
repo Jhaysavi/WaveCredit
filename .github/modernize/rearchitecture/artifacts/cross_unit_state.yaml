@@ -1,0 +1,31 @@
+flows:
+  - name: transactions-to-analysis
+    writer: {unit: sales-expenses, state: transactions}
+    reader: {unit: dashboard, state: transactions}
+    pairing: matched
+    mechanism: "WaveCreditContext in-memory state"
+    must_preserve: true
+  - name: transactions-to-credit
+    writer: {unit: sales-expenses, state: transactions}
+    reader: {unit: credit, state: transactions}
+    pairing: matched
+    mechanism: "WaveCreditContext in-memory state"
+    must_preserve: true
+  - name: transactions-to-passport
+    writer: {unit: sales-expenses, state: transactions}
+    reader: {unit: passport, state: transactions}
+    pairing: matched
+    mechanism: "WaveCreditContext and localStorage"
+    must_preserve: true
+  - name: environment-isolation
+    writer: {unit: account, state: environment}
+    reader: {unit: dashboard, state: environment}
+    pairing: matched
+    mechanism: "context selector plus demo_tx/real_tx storage keys"
+    must_preserve: true
+  - name: journey-progress
+    writer: {unit: journey, state: journeySteps}
+    reader: {unit: dashboard, state: journeySteps}
+    pairing: matched
+    mechanism: "WaveCreditContext and localStorage"
+    must_preserve: true

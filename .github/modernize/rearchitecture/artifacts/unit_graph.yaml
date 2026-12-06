@@ -1,0 +1,105 @@
+units:
+  - name: dashboard
+    trigger: page
+    trigger_detail: "GET /"
+    source_anchors:
+      - path: src/app/page.tsx
+        line: 20
+    exported_signature: []
+    dynamic_entrypoints: []
+    depends_on: []
+    shared_refs:
+      - module: wavecredit-context
+        used_fields: [transactions, profile, journeySteps, environment]
+      - module: finance-utilities
+        used_fields: [calculateCashFlowSummary, formatBRL]
+  - name: account
+    trigger: page
+    trigger_detail: "GET /conta"
+    source_anchors: [{path: src/app/conta/page.tsx, line: 10}]
+    exported_signature: []
+    dynamic_entrypoints: []
+    depends_on: []
+    shared_refs:
+      - module: wavecredit-context
+        used_fields: [environment, setEnvironment, profile, updateProfile, resetCurrentEnvironment]
+  - name: credit
+    trigger: page
+    trigger_detail: "GET /credito"
+    source_anchors: [{path: src/app/credito/page.tsx, line: 11}]
+    exported_signature: []
+    dynamic_entrypoints: []
+    depends_on: []
+    shared_refs:
+      - module: wavecredit-context
+        used_fields: [transactions]
+      - module: finance-utilities
+        used_fields: [calculateCashFlowSummary, formatBRL, simulateLoanPrice]
+  - name: education
+    trigger: page
+    trigger_detail: "GET /educacao"
+    source_anchors: [{path: src/app/educacao/page.tsx, line: 11}]
+    exported_signature: []
+    dynamic_entrypoints: []
+    depends_on: []
+    shared_refs:
+      - module: wavecredit-context
+        used_fields: [completedTracks, toggleTrackCompleted]
+  - name: journey
+    trigger: page
+    trigger_detail: "GET /jornada"
+    source_anchors: [{path: src/app/jornada/page.tsx, line: 10}]
+    exported_signature: []
+    dynamic_entrypoints: []
+    depends_on: []
+    shared_refs:
+      - module: wavecredit-context
+        used_fields: [journeySteps, toggleJourneyStep]
+  - name: transactions
+    trigger: page
+    trigger_detail: "GET /movimentacoes"
+    source_anchors: [{path: src/app/movimentacoes/page.tsx, line: 10}]
+    exported_signature: []
+    dynamic_entrypoints: []
+    depends_on: []
+    shared_refs:
+      - module: wavecredit-context
+        used_fields: [transactions, updateTransaction, deleteTransaction]
+  - name: passport
+    trigger: page
+    trigger_detail: "GET /passaporte"
+    source_anchors: [{path: src/app/passaporte/page.tsx, line: 11}]
+    exported_signature: []
+    dynamic_entrypoints: []
+    depends_on: []
+    shared_refs:
+      - module: wavecredit-context
+        used_fields: [transactions, profile, environment, reports, generatePassportReport]
+      - module: finance-utilities
+        used_fields: [calculateCashFlowSummary, formatBRL]
+      - module: crypto-utilities
+        used_fields: [generateSHA256]
+  - name: financial-health
+    trigger: page
+    trigger_detail: "GET /saude-financeira"
+    source_anchors: [{path: src/app/saude-financeira/page.tsx, line: 10}]
+    exported_signature: []
+    dynamic_entrypoints: []
+    depends_on: []
+    shared_refs:
+      - module: wavecredit-context
+        used_fields: [transactions]
+      - module: finance-utilities
+        used_fields: [calculateCashFlowSummary, formatBRL]
+  - name: sales-expenses
+    trigger: page
+    trigger_detail: "GET /vendas-despesas"
+    source_anchors: [{path: src/app/vendas-despesas/page.tsx, line: 28}]
+    exported_signature: []
+    dynamic_entrypoints: []
+    depends_on: []
+    shared_refs:
+      - module: wavecredit-context
+        used_fields: [transactions, addTransaction, addTransactionsBatch, registerStatement]
+      - module: finance-utilities
+        used_fields: [formatBRL]

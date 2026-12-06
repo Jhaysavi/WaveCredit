@@ -1,0 +1,50 @@
+modules:
+  - name: wavecredit-context
+    kind: store
+    source_loc: "src/context/WaveCreditContext.tsx:28"
+    used_by_units: [dashboard, account, credit, education, journey, transactions, passport, financial-health, sales-expenses]
+    fields:
+      - {name: environment, type: EnvironmentMode}
+      - {name: setEnvironment, type: "(mode: EnvironmentMode) => void"}
+      - {name: profile, type: BusinessProfile}
+      - {name: updateProfile, type: "(partial: Partial<BusinessProfile>) => void"}
+      - {name: transactions, type: "Transaction[]"}
+      - {name: addTransaction, type: "(tx: Omit<Transaction, id|createdAt>) => void"}
+      - {name: addTransactionsBatch, type: "(txs: Omit<Transaction, id|createdAt>[]) => void"}
+      - {name: updateTransaction, type: "(id: string, partial: Partial<Transaction>) => void"}
+      - {name: deleteTransaction, type: "(id: string) => void"}
+      - {name: registerStatement, type: "(stmt: ImportedStatement) => void"}
+      - {name: journeySteps, type: "JourneyStep[]"}
+      - {name: toggleJourneyStep, type: "(id: number) => void"}
+      - {name: completedTracks, type: "string[]"}
+      - {name: toggleTrackCompleted, type: "(trackId: string) => void"}
+      - {name: reports, type: "FinancialPassportReport[]"}
+      - {name: generatePassportReport, type: "(periodLabel: string) => Promise<FinancialPassportReport>"}
+      - {name: resetCurrentEnvironment, type: "() => void"}
+    god_class: true
+    split_candidate: true
+    migration_strategy: wrap
+    notes: "Concentra estado, persistência, casos de uso e geração de relatório; separar por responsabilidade seria uma decisão de design posterior."
+  - name: finance-utilities
+    kind: utility
+    source_loc: "src/lib/finance.ts:3"
+    used_by_units: [dashboard, credit, passport, financial-health, sales-expenses]
+    fields:
+      - {name: formatBRL, type: "(value: number) => string"}
+      - {name: calculateCashFlowSummary, type: "(transactions: Transaction[]) => CashFlowSummary"}
+      - {name: simulateLoanPrice, type: "(input: SimulationInput) => SimulationResult"}
+    god_class: false
+    split_candidate: false
+    migration_strategy: copy
+    notes: "Funções puras de formatação e cálculo financeiro."
+  - name: crypto-utilities
+    kind: utility
+    source_loc: "src/lib/crypto.ts:5"
+    used_by_units: [passport]
+    fields:
+      - {name: generateSHA256, type: "(payload: string) => Promise<string>"}
+      - {name: buildDemoSolanaTxId, type: "(sha256: string) => string"}
+    god_class: false
+    split_candidate: false
+    migration_strategy: copy
+    notes: "Integração local com Web Crypto e identificador demonstrativo."

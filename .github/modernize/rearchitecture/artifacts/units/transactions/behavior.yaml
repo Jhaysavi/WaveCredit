@@ -1,0 +1,24 @@
+unit: transactions
+side_effects:
+  - source_loc: "src/app/movimentacoes/page.tsx:10"
+    effect: "Filtra movimentações por texto e critérios da interface. Exibe origem, escopo e valores. Permite excluir movimentação."
+    must_preserve: true
+branches:
+  - source_loc: "src/app/movimentacoes/page.tsx:10"
+    condition: "user interacts with the page controls"
+    behavior: "Filtra movimentações por texto e critérios da interface. Exibe origem, escopo e valores. Permite excluir movimentação."
+    must_preserve: true
+error_paths:
+  - source_loc: "src/app/movimentacoes/page.tsx:10"
+    trigger: "invalid or incomplete user input where the page validates it"
+    outcome: "visible feedback and no invalid business state persisted"
+    contract: "client-side validation message"
+    must_preserve: true
+concurrency:
+  model: sync
+  tx_boundary:
+    source_loc: "src/app/movimentacoes/page.tsx:10"
+    scope: "state update and localStorage write are performed by the context callback"
+    isolation: "not specified"
+    must_preserve: true
+

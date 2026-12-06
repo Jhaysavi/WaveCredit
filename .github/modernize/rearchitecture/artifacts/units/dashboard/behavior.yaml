@@ -1,0 +1,24 @@
+unit: dashboard
+side_effects:
+  - source_loc: "src/app/page.tsx:20"
+    effect: "Calcula e exibe entradas, saídas, saldo e participação do fluxo. Exibe até cinco movimentações recentes. Apresenta próxima etapa e percentual da jornada."
+    must_preserve: true
+branches:
+  - source_loc: "src/app/page.tsx:20"
+    condition: "user interacts with the page controls"
+    behavior: "Calcula e exibe entradas, saídas, saldo e participação do fluxo. Exibe até cinco movimentações recentes. Apresenta próxima etapa e percentual da jornada."
+    must_preserve: true
+error_paths:
+  - source_loc: "src/app/page.tsx:20"
+    trigger: "invalid or incomplete user input where the page validates it"
+    outcome: "visible feedback and no invalid business state persisted"
+    contract: "client-side validation message"
+    must_preserve: true
+concurrency:
+  model: sync
+  tx_boundary:
+    source_loc: "src/app/page.tsx:20"
+    scope: "state update and localStorage write are performed by the context callback"
+    isolation: "not specified"
+    must_preserve: true
+

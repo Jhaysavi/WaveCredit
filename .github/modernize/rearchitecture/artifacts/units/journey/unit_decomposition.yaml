@@ -1,0 +1,8 @@
+unit: journey
+commit: false
+candidate_splits:
+  - id: "src/app/jornada/page.tsx:10"
+    drivers: [concern_split]
+    rationale: "A future design may separate page composition from business state orchestration while preserving the current route contract."
+    source_slice: {file: "src/app/jornada/page.tsx", lines: [10, 10]}
+

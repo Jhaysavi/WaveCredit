@@ -1,0 +1,10 @@
+unit: education
+bindings:
+  - type: route-declaration
+    name: "GET /educacao"
+    source_loc: "src/app/educacao/page.tsx:11"
+    target: "default page component"
+    must_appear_in_target: true
+    notes: "Next.js App Router file-system route."
+runtime_config: []
+

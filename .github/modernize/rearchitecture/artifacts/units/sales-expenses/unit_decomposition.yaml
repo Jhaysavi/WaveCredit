@@ -1,0 +1,8 @@
+unit: sales-expenses
+commit: false
+candidate_splits:
+  - id: "src/app/vendas-despesas/page.tsx:28"
+    drivers: [concern_split]
+    rationale: "A future design may separate page composition from business state orchestration while preserving the current route contract."
+    source_slice: {file: "src/app/vendas-despesas/page.tsx", lines: [28, 28]}
+

@@ -1,0 +1,10 @@
+unit: dashboard
+bindings:
+  - type: route-declaration
+    name: "GET /"
+    source_loc: "src/app/page.tsx:20"
+    target: "default page component"
+    must_appear_in_target: true
+    notes: "Next.js App Router file-system route."
+runtime_config: []
+

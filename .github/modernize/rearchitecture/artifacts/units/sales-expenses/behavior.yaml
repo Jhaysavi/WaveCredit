@@ -1,0 +1,24 @@
+unit: sales-expenses
+side_effects:
+  - source_loc: "src/app/vendas-despesas/page.tsx:28"
+    effect: "Valida descrição e valor positivo no lançamento manual. Classifica CSV por regras textuais e permite revisar linhas. Confirma lote e registra origem extracted após revisão."
+    must_preserve: true
+branches:
+  - source_loc: "src/app/vendas-despesas/page.tsx:28"
+    condition: "user interacts with the page controls"
+    behavior: "Valida descrição e valor positivo no lançamento manual. Classifica CSV por regras textuais e permite revisar linhas. Confirma lote e registra origem extracted após revisão."
+    must_preserve: true
+error_paths:
+  - source_loc: "src/app/vendas-despesas/page.tsx:28"
+    trigger: "invalid or incomplete user input where the page validates it"
+    outcome: "visible feedback and no invalid business state persisted"
+    contract: "client-side validation message"
+    must_preserve: true
+concurrency:
+  model: sync
+  tx_boundary:
+    source_loc: "src/app/vendas-despesas/page.tsx:28"
+    scope: "state update and localStorage write are performed by the context callback"
+    isolation: "not specified"
+    must_preserve: true
+
