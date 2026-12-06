@@ -60,11 +60,11 @@ export function GuideAssistant() {
   const guidance = getContextGuidance();
 
   return (
-    <div className="fixed bottom-20 lg:bottom-6 right-4 z-40">
+    <div className="assistant-dock">
       {open ? (
         <section
           aria-label="Assistente inteligente de orientação"
-          className="w-[calc(100vw-2rem)] max-w-sm rounded-2xl bg-surface-elevated border border-wave-lilac shadow-xl p-4 text-sm space-y-3"
+          className="assistant-panel rounded-2xl bg-surface-elevated border border-wave-lilac shadow-xl p-4 text-sm space-y-3"
         >
           <div className="flex items-start justify-between gap-2 border-b border-subtle pb-2.5">
             <div>

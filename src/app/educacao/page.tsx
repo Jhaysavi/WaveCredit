@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { GraduationCap, CheckCircle2 } from "lucide-react";
 import { AppShell } from "@/components/layout/AppShell";
+import { PageHeader } from "@/components/ui/PageHeader";
 import { EDUCATION_TRACKS } from "@/data/demoData";
 import { useWaveCredit } from "@/context/WaveCreditContext";
 
@@ -13,15 +14,13 @@ export default function EducationPage() {
 
   return (
     <AppShell>
-      <div className="space-y-6">
-        <div>
-          <h1 className="font-display font-bold text-2xl sm:text-3xl text-ink-primary">
-            Educação financeira
-          </h1>
-          <p className="text-sm text-ink-secondary mt-1">
-            Quatro trilhas práticas conectadas ao seu dia a dia, ao fluxo de caixa e ao crédito consciente.
-          </p>
-        </div>
+      <div className="page-stack">
+        <PageHeader
+          eyebrow="APRENDIZADO PRÁTICO"
+          title="Educação financeira"
+          description="Trilhas curtas conectadas ao seu dia a dia, ao fluxo de caixa e ao crédito consciente."
+          icon={GraduationCap}
+        />
 
         <div className="space-y-5">
           {EDUCATION_TRACKS.map((track) => {

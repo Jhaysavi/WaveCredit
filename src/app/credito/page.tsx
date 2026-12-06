@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { Calculator, ExternalLink } from "lucide-react";
 import { AppShell } from "@/components/layout/AppShell";
+import { PageHeader } from "@/components/ui/PageHeader";
 import { CREDIT_OPPORTUNITIES } from "@/data/demoData";
 import { useWaveCredit } from "@/context/WaveCreditContext";
 import { calculateCashFlowSummary, formatBRL, simulateLoanPrice } from "@/lib/finance";
@@ -55,15 +56,12 @@ export default function CreditPage() {
 
   return (
     <AppShell>
-      <div className="space-y-8">
-        <div>
-          <h1 className="font-display font-bold text-2xl sm:text-3xl text-ink-primary">
-            Crédito e simulador
-          </h1>
-          <p className="text-sm text-ink-secondary mt-1">
-            Simule o impacto mensal no seu caixa e compare oportunidades de fontes públicas e instituições.
-          </p>
-        </div>
+      <div className="page-stack">
+        <PageHeader
+          eyebrow="CRÉDITO CONSCIENTE"
+          title="Simule e compare"
+          description="Entenda o impacto de uma parcela no seu caixa e explore oportunidades com transparência."
+        />
 
         {/* Simulador de crédito */}
         <section

@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { Activity, Info } from "lucide-react";
 import { AppShell } from "@/components/layout/AppShell";
+import { PageHeader } from "@/components/ui/PageHeader";
 import { useWaveCredit } from "@/context/WaveCreditContext";
 import { calculateCashFlowSummary, formatBRL } from "@/lib/finance";
 
@@ -20,15 +21,13 @@ export default function FinancialHealthPage() {
 
   return (
     <AppShell>
-      <div className="space-y-6">
-        <div>
-          <h1 className="font-display font-bold text-2xl sm:text-3xl text-ink-primary">
-            Saúde financeira e previsões
-          </h1>
-          <p className="text-sm text-ink-secondary mt-1">
-            Diagnóstico de receitas, custos fixos e variáveis e projeções com premissas transparentes.
-          </p>
-        </div>
+      <div className="page-stack">
+        <PageHeader
+          eyebrow="ANÁLISE DO NEGÓCIO"
+          title="Saúde financeira"
+          description="Entenda receitas, custos e projeções com premissas claras e sem promessas de resultado."
+          icon={Activity}
+        />
 
         {/* Diagnóstico */}
         <section aria-label="Diagnóstico financeiro" className="grid grid-cols-1 sm:grid-cols-3 gap-4">

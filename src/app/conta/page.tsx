@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { RotateCcw, Shield } from "lucide-react";
 import { AppShell } from "@/components/layout/AppShell";
+import { PageHeader } from "@/components/ui/PageHeader";
 import { useWaveCredit } from "@/context/WaveCreditContext";
 import { BusinessProfile } from "@/types/wavecredit";
 
@@ -26,6 +27,17 @@ export default function AccountPage() {
   );
   const [savedNotice, setSavedNotice] = useState(false);
 
+  const [previousProfile, setPreviousProfile] = useState(profile);
+  if (previousProfile !== profile) {
+    setPreviousProfile(profile);
+    setOwnerName(profile.ownerName);
+    setBusinessName(profile.businessName);
+    setSegment(profile.segment);
+    setFormalization(profile.formalization);
+    setMonthsActive(String(profile.monthsActive));
+    setInformedBankBalance(String(profile.informedBankBalance));
+  }
+
   const handleSave = (e: React.FormEvent) => {
     e.preventDefault();
     updateProfile({
@@ -41,15 +53,12 @@ export default function AccountPage() {
 
   return (
     <AppShell>
-      <div className="space-y-8">
-        <div>
-          <h1 className="font-display font-bold text-2xl sm:text-3xl text-ink-primary">
-            Conta e ambiente demonstrativo
-          </h1>
-          <p className="text-sm text-ink-secondary mt-1">
-            Gerencie os dados do negócio, alterne entre Demonstração e Dados Reais e controle sua privacidade.
-          </p>
-        </div>
+      <div className="page-stack">
+        <PageHeader
+          eyebrow="PERFIL E PREFERÊNCIAS"
+          title="Conta e ambiente"
+          description="Gerencie os dados do negócio, alterne entre Demonstração e Dados Reais e controle sua privacidade."
+        />
 
         {/* Alternância de ambiente */}
         <section

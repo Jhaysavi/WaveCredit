@@ -143,10 +143,30 @@ export function WaveCreditProvider({ children }: { children: React.ReactNode }) 
   );
 
   const environment: EnvironmentMode = isHydrated ? environmentState : "demo";
-  const profile = environment === "demo" ? demoProfile : realProfile;
+  const profile = isHydrated
+    ? environment === "demo"
+      ? demoProfile
+      : realProfile
+    : INITIAL_DEMO_PROFILE;
   const transactions = useMemo(
-    () => (environment === "demo" ? demoTransactions : realTransactions),
-    [environment, demoTransactions, realTransactions]
+    () => {
+      if (!isHydrated) return INITIAL_DEMO_TRANSACTIONS;
+      return environment === "demo" ? demoTransactions : realTransactions;
+    },
+    [isHydrated, environment, demoTransactions, realTransactions]
+  );
+  const visibleStatements = useMemo(
+    () => (isHydrated ? statements : []),
+    [isHydrated, statements]
+  );
+  const visibleJourneySteps = isHydrated ? journeySteps : INITIAL_JOURNEY_STEPS;
+  const visibleCompletedTracks = useMemo(
+    () => (isHydrated ? completedTracks : []),
+    [isHydrated, completedTracks]
+  );
+  const visibleReports = useMemo(
+    () => (isHydrated ? reports : []),
+    [isHydrated, reports]
   );
 
   const updateProfile = useCallback(
@@ -340,13 +360,13 @@ export function WaveCreditProvider({ children }: { children: React.ReactNode }) 
       addTransactionsBatch,
       updateTransaction,
       deleteTransaction,
-      statements,
+      statements: visibleStatements,
       registerStatement,
-      journeySteps,
+      journeySteps: visibleJourneySteps,
       toggleJourneyStep,
-      completedTracks,
+      completedTracks: visibleCompletedTracks,
       toggleTrackCompleted,
-      reports,
+      reports: visibleReports,
       generatePassportReport,
       resetCurrentEnvironment,
       lastUpdatedLabel,
@@ -357,17 +377,17 @@ export function WaveCreditProvider({ children }: { children: React.ReactNode }) 
       profile,
       updateProfile,
       transactions,
+      visibleStatements,
+      visibleJourneySteps,
+      visibleCompletedTracks,
+      visibleReports,
       addTransaction,
       addTransactionsBatch,
       updateTransaction,
       deleteTransaction,
-      statements,
       registerStatement,
-      journeySteps,
       toggleJourneyStep,
-      completedTracks,
       toggleTrackCompleted,
-      reports,
       generatePassportReport,
       resetCurrentEnvironment,
       lastUpdatedLabel,

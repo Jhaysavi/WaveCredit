@@ -3,6 +3,7 @@
 import React, { useMemo, useState } from "react";
 import { Search, Trash2 } from "lucide-react";
 import { AppShell } from "@/components/layout/AppShell";
+import { PageHeader } from "@/components/ui/PageHeader";
 import { useWaveCredit } from "@/context/WaveCreditContext";
 import { formatBRL } from "@/lib/finance";
 
@@ -30,15 +31,12 @@ export default function TransactionsPage() {
 
   return (
     <AppShell>
-      <div className="space-y-6">
-        <div>
-          <h1 className="font-display font-bold text-2xl sm:text-3xl text-ink-primary">
-            Movimentações
-          </h1>
-          <p className="text-sm text-ink-secondary mt-1">
-            Histórico centralizado com origem do dado, filtros e separação entre negócio e uso pessoal.
-          </p>
-        </div>
+      <div className="page-stack">
+        <PageHeader
+          eyebrow="HISTÓRICO FINANCEIRO"
+          title="Movimentações"
+          description="Encontre seus registros, confira a origem dos dados e mantenha negócio e uso pessoal separados."
+        />
 
         {/* Filtros */}
         <div className="rounded-2xl bg-surface-elevated border border-subtle p-4 grid grid-cols-1 sm:grid-cols-3 gap-3">

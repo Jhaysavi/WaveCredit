@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { FileCheck2, Download, ShieldCheck, CheckCircle2, XCircle } from "lucide-react";
 import { AppShell } from "@/components/layout/AppShell";
+import { PageHeader } from "@/components/ui/PageHeader";
 import { useWaveCredit } from "@/context/WaveCreditContext";
 import { calculateCashFlowSummary, formatBRL } from "@/lib/finance";
 import { generateSHA256 } from "@/lib/crypto";
@@ -66,15 +67,13 @@ export default function PassportPage() {
 
   return (
     <AppShell>
-      <div className="space-y-8">
-        <div>
-          <h1 className="font-display font-bold text-2xl sm:text-3xl text-ink-primary">
-            Passaporte Financeiro
-          </h1>
-          <p className="text-sm text-ink-secondary mt-1">
-            Relatórios consolidados, exportação CSV e verificação de integridade com hash SHA-256.
-          </p>
-        </div>
+      <div className="page-stack">
+        <PageHeader
+          eyebrow="RELATÓRIOS E INTEGRIDADE"
+          title="Passaporte Financeiro"
+          description="Gere versões organizadas dos seus dados, exporte o histórico e confira a integridade dos relatórios."
+          icon={FileCheck2}
+        />
 
         {/* Gerador de versão verificável */}
         <section

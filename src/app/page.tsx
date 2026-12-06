@@ -13,6 +13,7 @@ import {
   CheckCircle2,
 } from "lucide-react";
 import { AppShell } from "@/components/layout/AppShell";
+import { PageHeader } from "@/components/ui/PageHeader";
 import { useWaveCredit } from "@/context/WaveCreditContext";
 import { calculateCashFlowSummary, formatBRL } from "@/lib/finance";
 
@@ -25,110 +26,94 @@ export default function DashboardPage() {
   const nextStep = journeySteps.find((s) => !s.completed);
 
   const recentTx = transactions.slice(0, 5);
+  const totalFlow = summary.totalIncome + summary.totalExpense;
+  const incomeShare = totalFlow > 0 ? (summary.totalIncome / totalFlow) * 100 : 0;
+  const expenseShare = totalFlow > 0 ? (summary.totalExpense / totalFlow) * 100 : 0;
 
   return (
     <AppShell>
-      <div className="space-y-6">
-        {/* Cabeçalho e atalhos principais */}
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-          <div>
-            <h1 className="font-display font-bold text-2xl sm:text-3xl text-ink-primary">
-              Painel inicial
-            </h1>
-            <p className="text-sm text-ink-secondary mt-1">
-              Visão clara de entradas, saídas, saldo do período e preparação para o crédito.
-            </p>
-          </div>
-
-          <div className="flex flex-wrap gap-2">
+      <div className="dashboard-page page-stack">
+        <PageHeader
+          eyebrow="PAINEL FINANCEIRO"
+          title="Visão geral"
+          description="Entradas, saídas e próximos passos do seu negócio em um só lugar."
+          actions={
+            <div className="dashboard-actions">
             <Link
               href="/vendas-despesas"
-              className="min-h-[44px] px-4 py-2 rounded-xl bg-wave-violet text-white font-semibold text-sm hover:bg-wave-deep transition flex items-center gap-1.5"
+              className="min-h-[46px] w-full sm:w-auto justify-center px-4 py-2 rounded-xl bg-wave-violet text-white font-semibold text-sm hover:bg-wave-deep transition flex items-center gap-1.5"
             >
               <Plus className="w-4 h-4" aria-hidden="true" />
               <span>Registrar movimentação</span>
             </Link>
             <Link
               href="/vendas-despesas?extrato=1"
-              className="min-h-[44px] px-4 py-2 rounded-xl bg-surface-elevated text-wave-deep border border-wave-violet/40 font-semibold text-sm hover:bg-wave-lavender/50 transition flex items-center gap-1.5"
+              className="min-h-[40px] px-2 py-1.5 rounded-xl text-wave-deep font-semibold text-xs sm:text-sm hover:bg-wave-lavender/50 transition flex items-center gap-1.5"
             >
               <Upload className="w-4 h-4" aria-hidden="true" />
               <span>Submeter extrato</span>
             </Link>
             <Link
               href="/credito"
-              className="min-h-[44px] px-4 py-2 rounded-xl bg-surface-elevated text-ink-primary border border-subtle font-semibold text-sm hover:bg-surface-subtle transition flex items-center gap-1.5"
+              className="min-h-[40px] px-2 py-1.5 rounded-xl text-ink-primary font-semibold text-xs sm:text-sm hover:bg-surface-subtle transition flex items-center gap-1.5"
             >
               <Landmark className="w-4 h-4" aria-hidden="true" />
               <span>Oportunidades</span>
             </Link>
-          </div>
-        </div>
+            </div>
+          }
+        />
 
         {/* Cartões de indicadores financeiros (algoritmos tabulares) */}
-        <section aria-label="Indicadores financeiros" className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
-          <div className="rounded-2xl bg-surface-elevated border border-subtle p-4 shadow-xs">
-            <div className="flex items-center justify-between text-xs font-semibold text-ink-secondary">
-              <span>TOTAL DE ENTRADAS</span>
-              <ArrowUpRight className="w-4 h-4 text-wave-teal" aria-hidden="true" />
+        <section aria-label="Indicadores financeiros" className="dashboard-overview">
+          <div className="overview-balance">
+            <div className="flex items-center justify-between gap-3">
+              <div>
+                <p className="text-sm font-medium text-white/80">Saldo do período</p>
+                <p className="mt-1 text-xs text-white/65">Entradas menos saídas</p>
+              </div>
+              <span className="overview-icon"><Wallet className="h-5 w-5" aria-hidden="true" /></span>
             </div>
-            <p className="mt-2 font-display font-bold text-2xl text-wave-teal tabular-nums-finance">
-              {formatBRL(summary.totalIncome)}
-            </p>
-            <p className="mt-1 text-xs text-ink-secondary">
-              Receitas do negócio registradas no período
-            </p>
-          </div>
-
-          <div className="rounded-2xl bg-surface-elevated border border-subtle p-4 shadow-xs">
-            <div className="flex items-center justify-between text-xs font-semibold text-ink-secondary">
-              <span>TOTAL DE SAÍDAS</span>
-              <ArrowDownRight className="w-4 h-4 text-wave-coral" aria-hidden="true" />
-            </div>
-            <p className="mt-2 font-display font-bold text-2xl text-wave-coral tabular-nums-finance">
-              {formatBRL(summary.totalExpense)}
-            </p>
-            <p className="mt-1 text-xs text-ink-secondary">
-              Despesas e custos do negócio no período
-            </p>
-          </div>
-
-          <div className="rounded-2xl bg-surface-elevated border border-subtle p-4 shadow-xs">
-            <div className="flex items-center justify-between text-xs font-semibold text-ink-secondary">
-              <span>SALDO DO PERÍODO</span>
-              <Wallet className="w-4 h-4 text-wave-violet" aria-hidden="true" />
-            </div>
-            <p
-              className={`mt-2 font-display font-bold text-2xl tabular-nums-finance ${
-                summary.periodBalance >= 0 ? "text-ink-primary" : "text-wave-danger"
-              }`}
+            <p className="overview-amount tabular-nums-finance">{formatBRL(summary.periodBalance)}</p>
+            <div
+              className="overview-meter"
+              role="img"
+              aria-label={`Composição do fluxo: entradas ${incomeShare.toFixed(0)}%, saídas ${expenseShare.toFixed(0)}%`}
             >
-              {formatBRL(summary.periodBalance)}
-            </p>
-            <p className="mt-1 text-xs text-ink-secondary">
-              Calculado: entradas menos saídas
-            </p>
+              <span className="overview-meter-income" style={{ width: `${incomeShare}%` }} />
+              <span className="overview-meter-expense" style={{ width: `${expenseShare}%` }} />
+            </div>
+            <div className="overview-flow">
+              <div>
+                <span><ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" /> Entradas</span>
+                <strong className="tabular-nums-finance">{formatBRL(summary.totalIncome)}</strong>
+              </div>
+              <div>
+                <span><ArrowDownRight className="h-3.5 w-3.5" aria-hidden="true" /> Saídas</span>
+                <strong className="tabular-nums-finance">{formatBRL(summary.totalExpense)}</strong>
+              </div>
+            </div>
           </div>
 
-          <div className="rounded-2xl bg-surface-elevated border border-subtle p-4 shadow-xs">
-            <div className="flex items-center justify-between text-xs font-semibold text-ink-secondary">
-              <span>SALDO INFORMADO</span>
-              <Wallet className="w-4 h-4 text-ink-secondary" aria-hidden="true" />
+          <div className="overview-informed rounded-2xl bg-surface-elevated border border-subtle p-4">
+            <div className="flex items-center gap-2 text-ink-secondary">
+              <Wallet className="h-4 w-4 text-wave-violet" aria-hidden="true" />
+              <span className="text-xs font-semibold">Saldo informado</span>
             </div>
-            <p className="mt-2 font-display font-bold text-2xl text-ink-primary tabular-nums-finance">
+            <p className="mt-2 font-display font-bold text-xl text-ink-primary tabular-nums-finance">
               {formatBRL(profile.informedBankBalance)}
             </p>
             <p className="mt-1 text-xs text-ink-secondary">
-              Informado pela usuária (não é saldo bancário confirmado)
+              Informado por você; não é saldo bancário confirmado.
             </p>
           </div>
         </section>
 
         {/* Alertas financeiros & Progresso na Jornada */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+        <div className="dashboard-lower">
           <section
             aria-label="Alertas financeiros"
-            className="lg:col-span-1 rounded-2xl bg-surface-elevated border border-subtle p-4 space-y-3"
+            className="dashboard-alerts rounded-2xl bg-surface-elevated border border-subtle p-4 space-y-3"
           >
             <h2 className="font-display font-bold text-base text-ink-primary flex items-center gap-2">
               <AlertTriangle className="w-4 h-4 text-wave-amber" aria-hidden="true" />
@@ -163,7 +148,7 @@ export default function DashboardPage() {
 
           <section
             aria-label="Progresso na Jornada de Crédito"
-            className="lg:col-span-2 rounded-2xl bg-surface-elevated border border-subtle p-4 flex flex-col justify-between gap-4"
+            className="journey-summary rounded-2xl bg-surface-elevated border border-subtle p-4 flex flex-col justify-between gap-4"
           >
             <div>
               <div className="flex items-center justify-between gap-2">
@@ -219,7 +204,7 @@ export default function DashboardPage() {
         {/* Movimentações recentes */}
         <section
           aria-label="Movimentações recentes"
-          className="rounded-2xl bg-surface-elevated border border-subtle p-4 space-y-3"
+          className="activity-panel rounded-2xl bg-surface-elevated border border-subtle p-4 space-y-3"
         >
           <div className="flex items-center justify-between">
             <h2 className="font-display font-bold text-base text-ink-primary">

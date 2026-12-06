@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { PlusCircle, Upload, Check, ShieldCheck, AlertCircle } from "lucide-react";
 import { AppShell } from "@/components/layout/AppShell";
+import { PageHeader } from "@/components/ui/PageHeader";
 import { useWaveCredit } from "@/context/WaveCreditContext";
 import {
   PaymentMethod,
@@ -259,15 +260,13 @@ export default function SalesExpensesPage() {
 
   return (
     <AppShell>
-      <div className="space-y-8">
-        <div>
-          <h1 className="font-display font-bold text-2xl sm:text-3xl text-ink-primary">
-            Vendas e despesas
-          </h1>
-          <p className="text-sm text-ink-secondary mt-1">
-            Registre manualmente ou importe um extrato CSV com revisão antes de salvar.
-          </p>
-        </div>
+      <div className="page-stack">
+        <PageHeader
+          eyebrow="REGISTROS DO NEGÓCIO"
+          title="Vendas e despesas"
+          description="Registre suas movimentações ou importe um extrato CSV com revisão antes de salvar."
+          icon={PlusCircle}
+        />
 
         {feedbackMsg && (
           <div
@@ -506,7 +505,7 @@ export default function SalesExpensesPage() {
                 </button>
               </div>
 
-              <div className="overflow-x-auto border border-subtle rounded-xl">
+              <div className="responsive-table">
                 <table className="w-full text-left text-xs sm:text-sm">
                   <thead className="bg-surface-subtle text-wave-deep">
                     <tr>
@@ -520,8 +519,8 @@ export default function SalesExpensesPage() {
                   <tbody className="divide-y divide-subtle">
                     {draftRows.map((row) => (
                       <tr key={row.tempId} className="bg-surface-elevated">
-                        <td className="p-3 whitespace-nowrap">{row.date}</td>
-                        <td className="p-3">
+                        <td className="p-3 whitespace-nowrap" data-label="Data">{row.date}</td>
+                        <td className="p-3" data-label="Descrição">
                           <span className="font-medium block">{row.description}</span>
                           {row.possibleDuplicate && (
                             <span className="inline-block mt-1 text-[11px] font-semibold text-wave-amber bg-amber-50 px-2 py-0.5 rounded">
@@ -529,10 +528,10 @@ export default function SalesExpensesPage() {
                             </span>
                           )}
                         </td>
-                        <td className="p-3 font-semibold tabular-nums-finance whitespace-nowrap">
+                        <td className="p-3 font-semibold tabular-nums-finance whitespace-nowrap" data-label="Valor">
                           {formatBRL(row.amount)}
                         </td>
-                        <td className="p-3">
+                        <td className="p-3" data-label="Classificação">
                           <span
                             className={`inline-block px-2 py-0.5 rounded text-xs font-medium ${
                               row.isBusiness
@@ -543,7 +542,7 @@ export default function SalesExpensesPage() {
                             {row.isBusiness ? "Negócio" : "Pessoal"} · {row.type}
                           </span>
                         </td>
-                        <td className="p-3">
+                        <td className="p-3" data-label="Ação">
                           <button
                             type="button"
                             onClick={() => toggleDraftBusiness(row.tempId)}
